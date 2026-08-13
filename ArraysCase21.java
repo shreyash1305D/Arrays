@@ -6,20 +6,17 @@ public class ArraysCase21 {
         
         for(int i=0;i<arr.length;i++){
             int num = arr[i];
-            int last = num % 10;   // last digit
-            int remaining = num / 10; // rest of digits
-            
-            // Step 1: Find multiplier (to place last digit at front)
-            int multiplier = 1;
-            int temp = remaining;
-            while(temp > 0){
-                multiplier *= 10;
-                temp /= 10;
-            }
-            
-            // Step 2: Construct new number
-            arr[i] = last * multiplier + remaining;
-        }
+            int last = num % 10;
+            int remaining = num / 10;
+        
+             int count = 1;
+             while(num > 9){
+                 count *= 10;
+                 num /= 10;
+             }
+
+             arr[i] = last * count + remaining;
+         }
         
         System.out.println(Arrays.toString(arr));
     }
